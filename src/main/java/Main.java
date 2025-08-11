@@ -1,5 +1,8 @@
 import config.FactoryConfiguration;
 import entity.Customer;
+import entity.FullName;
+import entity.oneToOne.Client;
+import entity.oneToOne.Passport;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.Query;
@@ -19,6 +22,38 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
+        Session session = FactoryConfiguration.getInstance().getSession();
+
+        // first save passport after save client
+        // or
+        Transaction transaction = session.beginTransaction();
+
+        Client client = new Client();
+        client.setName("John");
+
+        Passport passport = new Passport();
+        passport.setPassportNumber("234565432");
+
+        client.setPassport(passport);
+
+        session.persist(client);
+        transaction.commit();
+
+//        Customer customer = new Customer();
+//        customer.setName("Doe");
+//
+//        FullName fullName = new FullName();
+//        fullName.setFirstName("shamodha");
+//        fullName.setLastName("sahan");
+//
+//        customer.setFullName(fullName);
+//
+//        Transaction transaction = session.beginTransaction();
+//
+////        session.save(customer); // deprecated
+//        session.persist(customer);
+//
+//        transaction.commit();
 //       saveCustomer();
 //       getCustomer();
 
@@ -27,15 +62,13 @@ public class Main {
 //        updateCustomer();
 //deleteCustomer();
 //                session.delete();
-        Session session = FactoryConfiguration.getInstance().getSession();
-        Query<Customer> query =
-                session.createQuery("from Customer", Customer.class);
-
-        List<Customer> customerList = query.list();
-
-customerList.forEach(customer -> {
-    System.out.println(customer);
-});
+//        Session session = FactoryConfiguration.getInstance().getSession();
+//        Query<Customer> query =
+//                session.createQuery("from Customer", Customer.class);
+//
+//        List<Customer> customerList = query.list();
+//
+//        customerList.forEach(System.out::println);
     }
 
     private static void deleteCustomer() {

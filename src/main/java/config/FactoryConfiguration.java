@@ -3,6 +3,8 @@ package config;
 import entity.Customer;
 //import org.hibernate.Session;
 //import org.hibernate.SessionFactory;
+import entity.oneToOne.Client;
+import entity.oneToOne.Passport;
 import org.hibernate.*;
 import org.hibernate.cfg.Configuration;
 
@@ -23,7 +25,11 @@ public class FactoryConfiguration {
 
     private FactoryConfiguration() {
         Configuration configuration = new Configuration().configure();
-        configuration.addAnnotatedClass(Customer.class);
+        // XML file
+        // property file
+//        configuration.addAnnotatedClass(Customer.class);
+        configuration.addAnnotatedClass(Client.class);
+        configuration.addAnnotatedClass(Passport.class);
 
         sessionFactory = configuration.buildSessionFactory();
     }
