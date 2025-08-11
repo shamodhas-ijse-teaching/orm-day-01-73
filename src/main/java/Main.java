@@ -1,12 +1,17 @@
 import config.FactoryConfiguration;
 import entity.Customer;
 import entity.FullName;
+import entity.oneToMany.Order;
+import entity.oneToMany.User;
 import entity.oneToOne.Client;
 import entity.oneToOne.Passport;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.Query;
 
+import java.sql.Date;
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -23,21 +28,45 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) {
         Session session = FactoryConfiguration.getInstance().getSession();
+//
+//        Transaction transaction = session.beginTransaction();
+//
+//        User user = new User();
+//        user.setName("Jhon");
+//
+//        Order order1 = new Order();
+//        order1.setOrderDate(Date.valueOf(LocalDate.now()));
+//        order1.setUser(user);
+//
+//        Order order2 = new Order();
+//        order2.setOrderDate(Date.valueOf(LocalDate.now()));
+//        order2.setUser(user);
+//
+//        List<Order> ordersList = new ArrayList<>();
+//        ordersList.add(order1);
+//        ordersList.add(order2);
+//
+//        user.setOrders(ordersList);
+//
+//        session.persist(user);
+//        transaction.commit();
 
-        // first save passport after save client
-        // or
-        Transaction transaction = session.beginTransaction();
 
-        Client client = new Client();
-        client.setName("John");
-
-        Passport passport = new Passport();
-        passport.setPassportNumber("234565432");
-
-        client.setPassport(passport);
-
-        session.persist(client);
-        transaction.commit();
+//          one to one
+//        // first save passport after save client
+//        // or
+//        Transaction transaction = session.beginTransaction();
+//
+//        Client client = new Client();
+//        client.setName("John");
+//
+//        Passport passport = new Passport();
+//        passport.setPassportNumber("234565432");
+//
+//        client.setPassport(passport);
+//
+//        session.persist(client);
+//        transaction.commit();
 
 //        Customer customer = new Customer();
 //        customer.setName("Doe");

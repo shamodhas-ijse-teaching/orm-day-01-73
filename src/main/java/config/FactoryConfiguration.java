@@ -3,6 +3,10 @@ package config;
 import entity.Customer;
 //import org.hibernate.Session;
 //import org.hibernate.SessionFactory;
+import entity.manyToMany.Course;
+import entity.manyToMany.Student;
+import entity.oneToMany.Order;
+import entity.oneToMany.User;
 import entity.oneToOne.Client;
 import entity.oneToOne.Passport;
 import org.hibernate.*;
@@ -28,17 +32,23 @@ public class FactoryConfiguration {
         // XML file
         // property file
 //        configuration.addAnnotatedClass(Customer.class);
-        configuration.addAnnotatedClass(Client.class);
-        configuration.addAnnotatedClass(Passport.class);
+//        configuration.addAnnotatedClass(Client.class);
+//        configuration.addAnnotatedClass(Passport.class);
+//        configuration.addAnnotatedClass(User.class);
+//        configuration.addAnnotatedClass(Order.class);
+        configuration.addAnnotatedClass(Student.class);
+        configuration.addAnnotatedClass(Course.class);
 
         sessionFactory = configuration.buildSessionFactory();
     }
+
     public static FactoryConfiguration getInstance() {
         return factoryConfiguration == null ?
                 factoryConfiguration = new FactoryConfiguration() :
                 factoryConfiguration;
     }
-    public Session getSession(){
+
+    public Session getSession() {
         return sessionFactory.openSession();
     }
 }
